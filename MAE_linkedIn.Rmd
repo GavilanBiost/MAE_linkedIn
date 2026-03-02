@@ -1,0 +1,52 @@
+---
+title: "MAE_linkedIn"
+author: "Jesús F García Gavilán"
+date: "2026-03-02"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Ejemplo de cálculo de MAE (Mean Absolute Error) en R
+
+1. Definimos datos de ejemplo: valores reales vs. predicciones
+```{r}
+reales <- c(102, 98, 110, 105, 95, 112, 101)
+predicciones <- c(100, 100, 108, 110, 90, 115, 99)
+```
+
+2. Cálculo manual del MAE
+
+Calculamos la diferencia absoluta, luego el promedio
+
+```{r}
+errores_absolutos <- abs(reales - predicciones)
+mae_resultado <- mean(errores_absolutos)
+```
+
+```{r}
+print(paste("El Error Absoluto Medio (MAE) es:", round(mae_resultado, 2)))
+```
+
+3. Visualización simple de los errores y añadimos líneas de error que representa el MAE
+
+```{r}
+plot(reales, type = "b", col = "blue", pch = 16, ylim = c(85, 120),
+     main = "Comparación: Reales vs Predicciones", xlab = "Observación", ylab = "Valor")
+lines(predicciones, type = "b", col = "red", pch = 17)
+legend("topleft", legend = c("Real", "Predicción"), col = c("blue", "red"), pch = c(16, 17))
+
+for (i in 1:length(reales)) {
+  lines(c(i, i), c(reales[i], predicciones[i]), col = "darkgray", lty = 2)
+}
+```
+
+
+
+
+
+
